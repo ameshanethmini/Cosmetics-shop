@@ -1,0 +1,92 @@
+================================================================================
+                    CPANEL එකට UPLOAD කරන්න ඕනේ FILES
+                    CosmeticShop.lk - Deployment Checklist
+================================================================================
+
+📦 EASY WAY - සියල්ල ඉක්මනින් සකස් කරන්න:
+   1. මුලින්: npm run build
+   2. ඉන්පසු: prepare-cpanel-upload.ps1 run කරන්න
+      (Right-click -> Run with PowerShell හෝ Terminal: .\prepare-cpanel-upload.ps1)
+   3. cosmeticsshop_cpanel_upload.zip file එක cPanel එකට upload කරන්න
+
+--------------------------------------------------------------------------------
+
+⚠️  IMPORTANT: මුලින්ම "npm run build" run කරන්න!
+   Terminal එකේ: npm run build
+
+--------------------------------------------------------------------------------
+📁 UPLOAD කරන්න ඕනේ FOLDERS & FILES
+--------------------------------------------------------------------------------
+
+1. app/                          (මුළු folder එක)
+2. bootstrap/                    (මුළු folder එක)
+3. config/                       (මුළු folder එක)
+4. database/                     (මුළු folder එක - migrations, seeders)
+5. public/                       (මුළු folder එක - build, css, images, index.php)
+   ├── build/                    ⭐ IMPORTANT - Vite build output
+   │   ├── manifest.json
+   │   └── assets/
+   │       ├── app-xxxxx.js
+   │       └── app-xxxxx.css
+   ├── css/
+   ├── images/
+   ├── index.php
+   ├── .htaccess
+   └── robots.txt
+6. resources/
+   ├── views/                    (blade files)
+   ├── css/
+   └── js/
+7. routes/                       (web.php, api.php, etc.)
+8. storage/                      (framework, logs - empty structure)
+   └── app/
+   └── framework/
+   └── logs/
+9. vendor/                       (composer install කළාට පස්සේ - SSH නැත්නම් upload කරන්න)
+
+--------------------------------------------------------------------------------
+📝 .env FILE
+--------------------------------------------------------------------------------
+• .env file එක create කරලා server එකේ settings දාන්න
+• .env.example තියෙනවා නම් copy කරලා .env කරන්න
+• APP_KEY, DB credentials, APP_URL ආදිය set කරන්න
+
+--------------------------------------------------------------------------------
+ vendor/ FOLDER
+--------------------------------------------------------------------------------
+• SSH/Terminal තියෙනවා නම්: cPanel එකේ composer install run කරන්න (upload එපා)
+• SSH නැත්නම්: Local එකේ "composer install" run කරලා vendor/ folder එක upload කරන්න
+
+--------------------------------------------------------------------------------
+❌ UPLOAD කරන්න එපා
+--------------------------------------------------------------------------------
+• node_modules/     (විශාලයි - server එකට අවශ්‍ය නැහැ)
+• .git/
+• .env.example      (optional - .env විතරක් ඕනේ)
+• storage/framework/views/*.php  (auto generate වෙනවා)
+
+--------------------------------------------------------------------------------
+📋 CPANEL මත STEPS
+--------------------------------------------------------------------------------
+1. මෙහි ඉහත files/folders upload කරන්න
+2. public_html එකට public folder එකේ ඇතුළත ඇති දේ copy කරන්න
+   (හෝ Document Root public/ folder එකට point කරන්න)
+3. Terminal/SSH තියෙනවා නම්:
+   - composer install --optimize-autoloader --no-dev
+   - php artisan key:generate  (APP_KEY නැත්නම්)
+   - php artisan storage:link
+   - php artisan config:cache
+   - php artisan route:cache
+4. .env එකේ DB connection, APP_URL check කරන්න
+
+--------------------------------------------------------------------------------
+✅ QUICK CHECK - Build Output
+--------------------------------------------------------------------------------
+npm run build කළාට පස්සේ public/build/ යටේ තියෙන්න ඕනේ:
+  • manifest.json
+  • assets/app-xxxxx.js
+  • assets/app-xxxxx.css (තියෙනවා නම්)
+
+මේ build folder එක නැත්තං website එකේ styles/scripts load නොවේ!
+
+================================================================================
